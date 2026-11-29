@@ -1,0 +1,24 @@
+import { createRequire } from "node:module";
+const require = createRequire("/private/tmp/claude-502/-Users-omen-Desktop-Programing-Sheryians-3-0-Portfolios/ceb3ea2f-fcae-4a02-8c56-551ef23b1826/scratchpad/pw/");
+const { chromium } = require("playwright");
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1292, height: 903 } });
+await p.goto("http://localhost:5179/", { waitUntil: "networkidle" });
+const role = () => p.evaluate(() => [...document.querySelectorAll('[aria-hidden="true"].whitespace-nowrap')].map(e=>e.textContent).join("|"));
+const w = () => p.evaluate(() => Math.round(document.querySelector(".border-select").getBoundingClientRect().width));
+const r = [];
+for (let i = 0; i < 4; i++) { r.push([await role(), await w()]); await p.waitForTimeout(2600); }
+console.log("rotator", JSON.stringify(r));
+await p.click("text=Show all projects"); await p.waitForTimeout(500);
+console.log("cards after show all", await p.locator("#projects a[aria-label*='opens live site']").count());
+await p.click("button[aria-label='list view']"); await p.waitForTimeout(300);
+console.log("list rows", await p.locator("#projects .divide-y > a").count());
+await p.click("nav[aria-label='Sections'] button[aria-label='Light mode']"); await p.waitForTimeout(300);
+console.log("light class", await p.evaluate(() => document.documentElement.className), "stored", await p.evaluate(() => localStorage.getItem("theme")));
+await p.click("nav[aria-label='Sections'] button[aria-label='Experience']"); await p.waitForTimeout(1500);
+console.log("experience top after dock click", await p.evaluate(() => Math.round(document.getElementById("experience").getBoundingClientRect().top)));
+const rm = await b.newPage({ viewport: { width: 1292, height: 903 }, reducedMotion: "reduce" });
+await rm.goto("http://localhost:5179/", { waitUntil: "networkidle" });
+await rm.waitForTimeout(3000);
+console.log("reduced: marquee anim", await rm.evaluate(() => getComputedStyle(document.querySelector(".marquee-track")).animationName), "role", await rm.evaluate(() => document.querySelector(".border-select").textContent.slice(-40)));
+await b.close();

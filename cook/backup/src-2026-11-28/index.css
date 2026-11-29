@@ -1,0 +1,238 @@
+@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0a0a;
+  --fg: #ededed;
+  --muted: #8b8b8b;
+  --line: rgba(255, 255, 255, 0.09);
+  --card: rgba(255, 255, 255, 0.025);
+  --chip: #141414;
+  --accent: #5b8def;
+  color-scheme: dark;
+}
+
+:root.light {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #6b6b6b;
+  --line: rgba(0, 0, 0, 0.09);
+  --card: rgba(0, 0, 0, 0.018);
+  --chip: #f5f5f4;
+  --accent: #2f6fe0;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-chip: var(--chip);
+  --color-accent: var(--accent);
+
+  --font-sans: "Josefin Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+html {
+  background-color: var(--bg);
+  scroll-behavior: smooth;
+}
+
+/* Lenis handles smoothing; native smooth scroll would fight it */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* hide the page scrollbar; scrolling itself still works */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.palette-in {
+  animation: palette-in 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+/* ───────────── Seasonal cursor ─────────────
+   Change the look of a season by editing its block below:
+   --sc-icon  : the glyph that trails the pointer
+   --sc-glow  : glow / dot colour
+   --sc-anim  : idle animation of the glyph */
+
+@media (pointer: fine) {
+  html.has-season-cursor,
+  html.has-season-cursor * {
+    cursor: none;
+  }
+  /* keep the real text caret where people type */
+  html.has-season-cursor :is(input, textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+}
+
+.season-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.season-cursor[data-visible="true"] {
+  opacity: 1;
+}
+@media (pointer: coarse) {
+  .season-cursor {
+    display: none;
+  }
+}
+
+/* the seasonal emoji IS the pointer — its centre is the click point */
+.season-cursor__icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 22px;
+  line-height: 1;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0 6px var(--sc-glow));
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.season-cursor__icon::before {
+  content: var(--sc-icon);
+  display: block;
+  animation: var(--sc-anim);
+}
+
+/* states */
+.season-cursor[data-hover="true"] .season-cursor__icon {
+  transform: scale(1.4);
+}
+.season-cursor[data-down="true"] .season-cursor__icon {
+  transform: scale(0.8);
+}
+
+/* seasons */
+.season-cursor[data-season="winter"] {
+  --sc-icon: "❄️";
+  --sc-glow: #9fd8ff;
+  --sc-anim: sc-spin 6s linear infinite;
+}
+.season-cursor[data-season="monsoon"] {
+  --sc-icon: "☁️";
+  --sc-glow: #8fb3d9;
+  --sc-anim: sc-drift 3s ease-in-out infinite;
+}
+.season-cursor[data-season="summer"] {
+  --sc-icon: "☀️";
+  --sc-glow: #ffc23d;
+  --sc-anim: sc-pulse 1.8s ease-in-out infinite, sc-spin 12s linear infinite;
+}
+.season-cursor[data-season="autumn"] {
+  --sc-icon: "🍁";
+  --sc-glow: #ff8a3d;
+  --sc-anim: sc-flutter 2.8s ease-in-out infinite;
+}
+
+@keyframes sc-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes sc-drift {
+  0%,
+  100% {
+    translate: -2px 0;
+  }
+  50% {
+    translate: 3px -2px;
+  }
+}
+@keyframes sc-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.18;
+  }
+}
+@keyframes sc-flutter {
+  0%,
+  100% {
+    rotate: -20deg;
+    translate: 0 0;
+  }
+  25% {
+    rotate: 10deg;
+    translate: 3px 2px;
+  }
+  50% {
+    rotate: 25deg;
+    translate: 0 4px;
+  }
+  75% {
+    rotate: -5deg;
+    translate: -3px 2px;
+  }
+}
+
+/* circular reveal for theme switch (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 450ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

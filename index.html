@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="<!-- figma:lang -->">
+  <head>
+    <!-- figma:head-start -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Keep title / description in sync with SITE in src/data/portfolio.ts -->
+    <title>Dhruv Mehra · Creative Frontend &amp; 3D Web Developer</title>
+    <meta
+      name="description"
+      content="Dhruv Mehra · Creative Frontend &amp; 3D Web Developer from Delhi, India. React, Next.js, Three.js, React Three Fiber, WebGL and GLSL."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dhruv Mehra · Creative Frontend &amp; 3D Web Developer" />
+    <meta
+      property="og:description"
+      content="Dhruv Mehra · Creative Frontend &amp; 3D Web Developer from Delhi, India. React, Next.js, Three.js, React Three Fiber, WebGL and GLSL."
+    />
+    <!-- TODO: add og:image / twitter:image once a social preview image exists, e.g. /og.jpg -->
+    <!-- TODO: add a favicon, e.g. <link rel="icon" href="/favicon.svg" /> -->
+    <meta name="theme-color" content="#0a0a0a" />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");
+      } catch (e) {}
+    </script>
+    <!-- figma:head-end -->
+  </head>
+  <body>
+    <!-- figma:body-start -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- oneko.js cursor cat (github.com/adryd325/oneko.js, MIT). Skipped on touch / no-hover devices. -->
+    <style>
+      /* oneko sets an inline z-index of 2147483647; keep it above content (z-auto) but below the dock/logo (z-50). */
+      #oneko { z-index: 49 !important; }
+      @media (hover: none), (pointer: coarse) { #oneko { display: none !important; } }
+    </style>
+    <script>
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        var s = document.createElement("script");
+        s.src = "%BASE_URL%oneko.js";
+        s.dataset.cat = "%BASE_URL%oneko.gif";
+        document.body.appendChild(s);
+      }
+    </script>
+    <!-- figma:body-end -->
+  </body>
+</html>
